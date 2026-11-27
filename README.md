@@ -1,37 +1,34 @@
-
 # AI-Driven Document Workflow
 
-A Python-based document processing application with a Streamlit dashboard that helps automate document classification, information extraction, summarization, routing, and human review.
+A document processing application designed to automate document classification, information extraction, summarization, routing, and review through an interactive Streamlit dashboard.
 
 ## Overview
 
-Organizations handle different types of documents every day, such as invoices, purchase orders, contracts, and customer support requests.
+Businesses handle large volumes of documents, including invoices, purchase orders, contracts, and customer support requests. Manually processing these documents can be time-consuming and inefficient.
 
-Manually reviewing and organizing these documents can be time-consuming. This project demonstrates a workflow that processes documents and helps organize them into appropriate categories and review queues.
+AI-Driven Document Workflow demonstrates an automated approach to organizing and processing business documents. It provides a centralized dashboard where users can upload documents, view processing results, identify documents requiring human review, and download reports.
 
-The application also includes a Streamlit dashboard for uploading and viewing documents.
+## Key Features
 
-## Features
-
-- Upload documents in PDF and TXT formats.
-- Automatically classify documents using predefined rules.
-- Extract relevant business information.
-- Generate document summaries.
-- Route documents according to processing rules.
-- Identify documents that require human review.
-- View processed documents through a dashboard.
-- Export processing reports in Excel and CSV formats.
+- **Multiple Document Upload:** Upload PDF and TXT documents.
+- **Document Classification:** Automatically categorize documents using predefined rules.
+- **Information Extraction:** Extract relevant business details from documents.
+- **Document Summarization:** Generate concise document summaries.
+- **Automated Routing:** Route documents based on processing rules.
+- **Human Review Management:** Identify documents requiring manual verification.
+- **Interactive Dashboard:** View document statistics and processing results.
+- **Report Generation:** Download processed information in Excel and CSV formats.
 
 ## Technologies Used
 
 - Python
 - Pandas
+- NumPy
 - Streamlit
 - PyPDF
-- NumPy
 - XlsxWriter
 
-## Project Workflow
+## Workflow Architecture
 
 1. Document Upload
 2. Text Extraction
@@ -83,7 +80,7 @@ cd AI-Driven-Document-Workflow
 python -m venv venv
 ```
 
-### 4. Activate the virtual environment
+### 4. Activate the environment
 
 For Windows PowerShell:
 
@@ -97,11 +94,14 @@ venv\Scripts\Activate.ps1
 pip install -r requirements.txt
 ```
 
-Make sure `requirements.txt` includes Streamlit and PyPDF:
+Ensure the requirements include:
 
 ```text
 streamlit
 pypdf
+pandas
+numpy
+XlsxWriter
 ```
 
 ### 6. Run the application
@@ -110,43 +110,46 @@ pypdf
 streamlit run app.py
 ```
 
-The dashboard will open in your browser, usually at:
+Open the dashboard at:
 
-```text
-http://localhost:8501
-```
+`http://localhost:8501`
 
 ## Sample Documents
 
-The project includes sample documents for testing different document categories:
+The application supports processing different types of business documents:
 
 - Invoices
 - Purchase Orders
 - Contracts
-- Support Requests
+- Customer Support Requests
 - General Documents
 
-You can also upload your own text-based PDF and TXT documents.
-
-Note: Scanned PDFs may require OCR before their text can be extracted.
+Users can upload their own text-based PDF and TXT files for processing. Scanned PDFs may require OCR for text extraction.
 
 ## My Contributions
 
-- Set up and executed the existing Python document-processing workflow.
-- Extended the application with a Streamlit-based dashboard.
-- Added support for uploading PDF and TXT documents through the interface.
-- Integrated document processing results with dashboard views.
-- Added options to download processed data and reports.
+- Developed an interactive Streamlit dashboard to provide a user-friendly interface for document processing.
+- Implemented PDF and TXT document upload functionality.
+- Integrated the document-processing pipeline with the dashboard.
+- Implemented dashboard views for processed documents and human review queues.
+- Added document statistics and visual summaries for monitoring processing results.
+- Implemented Excel and CSV report download functionality.
+- Tested the workflow using sample business documents and verified processing outputs.
+
+## Future Enhancements
+
+- Integrate Large Language Models (LLMs) for more advanced document understanding.
+- Add OCR support for scanned documents.
+- Introduce database integration for persistent document storage.
+- Implement user authentication and role-based access.
+- Deploy the application for enterprise use.
 
 ## Project Attribution
 
-This project builds upon the original document-processing workflow by Lignum Automation.
+The underlying document-processing workflow builds upon the original project by Lignum Automation. This repository includes additional dashboard and document-upload functionality.
 
-Original repository:
-https://github.com/Lignum-automation/ai-document-processing-workflow
-
-The dashboard and upload enhancements are my additions.
+Original project: https://github.com/Lignum-automation/ai-document-processing-workflow
 
 ---
 
-**Author:** Ananya Rastogi
+**Developed by Ananya Rastogi**
