@@ -1,181 +1,53 @@
-# AI Document Processing Workflow
 
-A production-style document automation workflow that classifies incoming business documents, extracts key information, generates structured summaries, routes documents to the appropriate team, and flags exceptions for human review.
+# AI-Driven Document Workflow
 
-Built as a portfolio project by **Lignum Automation** to demonstrate how repetitive document-processing workflows can be automated with Python and intelligent business rules.
+A Python-based document processing application with a Streamlit dashboard that helps automate document classification, information extraction, summarization, routing, and human review.
 
-![Executive Summary](screenshots/executive-summary.png)
+## Overview
 
----
+Organizations handle different types of documents every day, such as invoices, purchase orders, contracts, and customer support requests.
 
-## Business Problem
+Manually reviewing and organizing these documents can be time-consuming. This project demonstrates a workflow that processes documents and helps organize them into appropriate categories and review queues.
 
-Businesses frequently receive invoices, purchase orders, contracts, support requests, and other documents that must be manually reviewed before being routed to the correct department.
+The application also includes a Streamlit dashboard for uploading and viewing documents.
 
-This creates repetitive work and can lead to:
+## Features
 
-- Slow processing
-- Incorrect routing
-- Missed high-priority requests
-- Inconsistent data extraction
-- Limited visibility into document volume
-- Manual approval bottlenecks
+- Upload documents in PDF and TXT formats.
+- Automatically classify documents using predefined rules.
+- Extract relevant business information.
+- Generate document summaries.
+- Route documents according to processing rules.
+- Identify documents that require human review.
+- View processed documents through a dashboard.
+- Export processing reports in Excel and CSV formats.
 
-This project demonstrates an automated workflow for handling that process.
+## Technologies Used
 
----
+- Python
+- Pandas
+- Streamlit
+- PyPDF
+- NumPy
+- XlsxWriter
 
-## Solution
+## Project Workflow
 
-The workflow automatically processes incoming documents through several stages:
-
-```text
-Incoming Documents
-        ↓
-Text Extraction
-        ↓
-Document Classification
-        ↓
-Key-Field Extraction
-        ↓
-Structured Summary
-        ↓
-Business Routing Rules
-        ↓
-Human Review Controls
-        ↓
-Management Reporting
-```
-
-The system intentionally sends uncertain or higher-risk decisions to a human instead of automatically approving everything.
-
----
-
-## Supported Document Types
-
-The demonstration includes:
-
-- Invoices
-- Purchase Orders
-- Contracts
-- Support Requests
-- General Business Documents
-- Ambiguous Documents requiring manual review
-
-All sample documents are synthetic and contain no real client or company data.
-
----
-
-## Example Automation Rules
-
-### Invoice
-
-```text
-Document Type: Invoice
-Vendor: Northstar Technology LLC
-Invoice Number: INV-10482
-Amount: $8,450.00
-Route: Accounts Payable
-Review Required: No
-```
-
-### High-Value Purchase Order
-
-```text
-Document Type: Purchase Order
-Amount: $10,950.00
-Route: Procurement + Manager Approval
-Review Required: Yes
-Reason: Amount requires manager approval
-```
-
-### High-Priority Support Request
-
-```text
-Document Type: Support Request
-Priority: High
-Route: Priority Support Queue
-Review Required: Yes
-```
-
-### Ambiguous Document
-
-```text
-Document Type: Manual Review
-Confidence: Low
-Route: Manual Review
-Review Required: Yes
-```
-
----
-
-## Human-in-the-Loop Controls
-
-Not every business decision should be fully automated.
-
-The workflow flags documents for human review when conditions such as these occur:
-
-- Low classification confidence
-- Missing required information
-- High-value financial transactions
-- Contract/legal review requirements
-- High-priority support requests
-- Documents that cannot be reliably classified
-
-This provides automation while maintaining appropriate business controls.
-
----
-
-## Output
-
-The pipeline produces:
-
-### Management Report
-
-`Document_Processing_Report.xlsx`
-
-Includes:
-
-- Executive Summary
-- Processed Documents
-- Human Review Queue
-- Routing Summary
-- Processing Log
-
-### Processed Dataset
-
-`Processed_Documents.csv`
-
-Contains structured results for every processed document.
-
-### Human Review Queue
-
-`Human_Review_Queue.csv`
-
-Contains only documents requiring additional review or approval.
-
----
-
-## Example Results
-
-The included demonstration processes **9 synthetic business documents**.
-
-| Metric | Result |
-|---|---:|
-| Documents Processed | 9 |
-| Auto-Processed | 5 |
-| Human Review | 4 |
-| High-Confidence Classifications | 8 |
-
-The deliberately ambiguous document is correctly routed to manual review rather than being automatically classified.
-
----
+1. Document Upload
+2. Text Extraction
+3. Document Classification
+4. Business Information Extraction
+5. Document Summarization
+6. Document Routing
+7. Human Review
+8. Report Generation
 
 ## Project Structure
 
 ```text
-ai-document-processing-workflow/
+AI-Driven-Document-Workflow/
 │
+├── app.py
 ├── src/
 │   ├── main.py
 │   ├── extract.py
@@ -187,106 +59,94 @@ ai-document-processing-workflow/
 │
 ├── sample_documents/
 ├── output_examples/
-├── screenshots/
-├── docs/
-│
 ├── requirements.txt
-├── README.md
-├── .gitignore
-└── LICENSE
+└── README.md
 ```
 
----
+## Installation and Setup
 
-## Running the Project
-
-Clone the repository:
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/ligma-automation/ai-document-processing-workflow.git
-cd ai-document-processing-workflow
+git clone https://github.com/ananyarastogi0989/AI-Driven-Document-Workflow.git
 ```
 
-Create a virtual environment:
+### 2. Navigate to the project directory
 
 ```bash
-python3 -m venv .venv
-source .venv/bin/activate
+cd AI-Driven-Document-Workflow
 ```
 
-Install dependencies:
+### 3. Create a virtual environment
+
+```bash
+python -m venv venv
+```
+
+### 4. Activate the virtual environment
+
+For Windows PowerShell:
+
+```powershell
+venv\Scripts\Activate.ps1
+```
+
+### 5. Install dependencies
 
 ```bash
 pip install -r requirements.txt
 ```
 
-Generate the synthetic sample documents:
-
-```bash
-python src/generate_sample_documents.py
-```
-
-Run the workflow:
-
-```bash
-python src/main.py
-```
-
-Generated files will appear in:
+Make sure `requirements.txt` includes Streamlit and PyPDF:
 
 ```text
-output_examples/
+streamlit
+pypdf
 ```
 
----
+### 6. Run the application
 
-## Technology
+```bash
+streamlit run app.py
+```
 
-- Python
-- pandas
-- XlsxWriter
-- Regular expressions
-- Rule-based classification
-- Automated data extraction
-- Business routing logic
-- Exception handling
-- Human-review controls
+The dashboard will open in your browser, usually at:
 
----
+```text
+http://localhost:8501
+```
 
-## Extending the Architecture with AI
+## Sample Documents
 
-The current demonstration uses transparent deterministic classification and extraction rules so the project can run locally without requiring paid API credentials.
+The project includes sample documents for testing different document categories:
 
-The modular architecture can be extended with an LLM or document-intelligence service for capabilities such as:
+- Invoices
+- Purchase Orders
+- Contracts
+- Support Requests
+- General Documents
 
-- Semantic document classification
-- Unstructured field extraction
-- Natural-language summarization
-- Confidence scoring
-- More complex document interpretation
+You can also upload your own text-based PDF and TXT documents.
 
-This allows deterministic business controls to remain in place while AI handles less structured document understanding.
+Note: Scanned PDFs may require OCR before their text can be extracted.
 
----
+## My Contributions
 
-## Use Cases
+- Set up and executed the existing Python document-processing workflow.
+- Extended the application with a Streamlit-based dashboard.
+- Added support for uploading PDF and TXT documents through the interface.
+- Integrated document processing results with dashboard views.
+- Added options to download processed data and reports.
 
-The same architecture can be adapted for:
+## Project Attribution
 
-- Accounts payable automation
-- Contract intake
-- Insurance documentation
-- Healthcare administration
-- Customer support triage
-- Procurement workflows
-- Compliance review
-- Internal operations
+This project builds upon the original document-processing workflow by Lignum Automation.
+
+Original repository:
+https://github.com/Lignum-automation/ai-document-processing-workflow
+
+The dashboard and upload enhancements are my additions.
 
 ---
 
-## About Lignum Automation
-
-**Lignum Automation** builds practical automation systems that reduce repetitive work, improve reporting, connect business systems, and create more reliable operational workflows.
-
-Services include Python automation, data workflows, reporting automation, API integrations, and AI-assisted business processes.
+**Author:** Ananya Rastogi
