@@ -340,6 +340,7 @@ def create_excel_report(processed_df, processing_log):
                 dataframe.columns
             ):
 
+                
                 worksheet.write(
                     0,
                     col_num,
@@ -350,6 +351,7 @@ def create_excel_report(processed_df, processing_log):
                 max_length = max(
                     len(str(column)),
                     dataframe[column]
+                    .fillna("")
                     .astype(str)
                     .map(len)
                     .max()
@@ -368,6 +370,7 @@ def create_excel_report(processed_df, processing_log):
                     width,
                     wrap_format,
                 )
+
 
     return EXCEL_OUTPUT
 
