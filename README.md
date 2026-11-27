@@ -144,11 +144,7 @@ Users can upload their own text-based PDF and TXT files for processing. Scanned 
 - Implement user authentication and role-based access.
 - Deploy the application for enterprise use.
 
-## Project Attribution
 
-The underlying document-processing workflow builds upon the original project by Lignum Automation. This repository includes additional dashboard and document-upload functionality.
-
-Original project: https://github.com/Lignum-automation/ai-document-processing-workflow
 
 ---
 
